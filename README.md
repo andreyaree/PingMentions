@@ -1,9 +1,10 @@
-# About Plugin
+![Static Badge](https://img.shields.io/badge/TShock-6.2.1-blue) ![Static Badge](https://img.shields.io/badge/License-GNU_GPL_v3-blue)
+## <img width="28" height="30" alt="image" src="https://github.com/user-attachments/assets/019544a3-0778-453d-907c-521048cce89c"/> About Plugin
 This plugin implements highlighting for mentions in Terraria chat on TShock servers, as well as support for pop-up messages above players.
-The plugin is developed using .NET 9, based on TShock source code, and follows its standard plugin style.
+The plugin is developed using __.NET 9__, based on TShock source code, and follows its standard plugin style.
 Was developed for the [Anare Terraria server](https://terraria-servers.com/server/5633/).
 
-*Screenshots:*
+*Features:*
 <table width="100%">
   <tr>
     <td align="center" valign="middle" width="40%">
@@ -17,11 +18,25 @@ Was developed for the [Anare Terraria server](https://terraria-servers.com/serve
   </tr>
 </table>
 
-# How to Install
-Place the [plugin's .dll](https://github.com/andreyaree/PingMentions/releases) file inside the `ServerPlugins` directory (File TShockAPI.dll is also located there).
+## <img width="32" height="28" alt="image" src="https://github.com/user-attachments/assets/ea551194-73c8-4ec1-ae6f-243e2eca75c9"/> Architecture
+The plugin is divided into separate elements:
+| Element | Description |
+| --- | --- |
+| `PingPlugin.cs` | Plugin entry point — inherits `TerrariaPlugin`, wires up `Handlers` and `Commands`, and cleans them up on dispose. |
+| `Handlers.cs` | Hooks `PlayerHooks.PlayerChat`, scans each chat message for `@mentions` with a regex, and applies highlighting and popups. |
+| `Commands.cs` | Registers the `/ping` command and handles its `allow` / `deny` subcommands, plus the help output. |
+| `States.cs` | Stores the per-player "pings disabled" flag, with `IsDisabled` / `SetEnabled` helpers. |
+| `Permissions.cs` | Defines the `ping.use` permission constant used to gate `/ping`. |
+| `Utils.cs` | Shared helpers - the online/offline color constants and `SendFloatingMsg`, which sends the floating-text packet above a player. ||
 
-# How to Use
-Open the chat, start a mention with the @ symbol, and then type out the full nickname. For example:
+Execution flow for the `/ping` command:
+<img width="2518" height="630" alt="image" src="https://github.com/user-attachments/assets/7ac8f313-32a6-495e-ba36-80264c7ab23a" />
+
+## <img width="22" height="28" alt="image" src="https://github.com/user-attachments/assets/d4d6a276-6050-48b2-a872-3a8d005cc198" /> How to Install
+Place the [plugin's .dll](https://github.com/andreyaree/PingMentions/releases) file inside the `ServerPlugins` directory (File `TShockAPI.dll` is also located there).
+
+## <img width="32" height="26" alt="image" src="https://github.com/user-attachments/assets/1f095bbb-bd1f-431c-8bd9-1458ff58222b"/> How to Use
+Open the chat, start a mention with the `@` symbol, and then type out the full nickname. For example:
 > @Character
 
 The plugin also provides commands to control the display of mentions:
