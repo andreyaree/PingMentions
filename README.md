@@ -27,7 +27,7 @@ The plugin is divided into separate elements:
 | `Commands.cs` | Registers the `/ping` command and handles its `allow` / `deny` subcommands, plus the help output. |
 | `States.cs` | Stores the per-player "pings disabled" flag, with `IsDisabled` / `SetEnabled` helpers. |
 | `Permissions.cs` | Defines the `ping.use` permission constant used to gate `/ping`. |
-| `Utils.cs` | Shared helpers - the online/offline color constants and `SendFloatingMsg`, which sends the floating-text packet above a player. ||
+| `Utils.cs` | Shared helpers — the online/offline color constants and `SendFloatingMsg`, which sends the floating-text packet above a player. ||
 
 Execution flow for the `/ping` command:
 <img width="2518" height="630" alt="image" src="https://github.com/user-attachments/assets/7ac8f313-32a6-495e-ba36-80264c7ab23a" />
