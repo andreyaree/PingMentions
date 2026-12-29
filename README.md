@@ -30,7 +30,8 @@ The plugin is divided into separate elements:
 | `Utils.cs` | Shared helpers — the online/offline color constants and `SendFloatingMsg`, which sends the floating-text packet above a player. ||
 
 Execution flow for the `/ping` command:
-<img width="2518" height="630" alt="image" src="https://github.com/user-attachments/assets/7ac8f313-32a6-495e-ba36-80264c7ab23a" />
+<img width="2518" height="630" alt="image" src="https://github.com/user-attachments/assets/4decc7a1-2dee-4382-88ad-49a010e2191c" />
+
 
 ## <img width="22" height="28" alt="image" src="https://github.com/user-attachments/assets/d4d6a276-6050-48b2-a872-3a8d005cc198" /> How to Install
 Place the [plugin's .dll](https://github.com/andreyaree/PingMentions/releases) file inside the `ServerPlugins` directory (File `TShockAPI.dll` is also located there).
