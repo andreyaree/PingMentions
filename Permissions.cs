@@ -3,7 +3,7 @@
     public static class Permissions
     {
         /// <summary>
-        /// Used for the /ping allow and /ping deny commands
+        /// Used for the /ping allow and /ping deny commands.
         /// </summary>
         public const string UsePerm = "ping.use";
     }
