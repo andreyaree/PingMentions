@@ -42,7 +42,7 @@ Open the chat, start a mention with the `@` symbol, and then type out the full n
 
 The plugin also provides commands to control the display of mentions:
 
-*Don't forget to grant the ping.use permission.*
+*Don't forget to grant the `ping.use` permission.*
 | Command | Permission | Description |
 |---|---|---|
 |/ping allow| ping.use | Allows others to mention you; your nickname will be highlighted in a bright green color when you are online, and in gray when you are offline. Additionally, pop-up messages will appear above you.|
